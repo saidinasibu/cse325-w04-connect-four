@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("cse325-w04-connect-four")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6581acaa4536e355ab4137fefe412b55e0d96c5c")]
 [assembly: System.Reflection.AssemblyProductAttribute("cse325-w04-connect-four")]
 [assembly: System.Reflection.AssemblyTitleAttribute("cse325-w04-connect-four")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

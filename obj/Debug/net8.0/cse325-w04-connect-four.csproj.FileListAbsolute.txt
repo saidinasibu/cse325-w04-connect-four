@@ -27,3 +27,4 @@ D:\COURS\BYU BATHWAY\cse325-w04-connect-four\obj\Debug\net8.0\refint\cse325-w04-
 D:\COURS\BYU BATHWAY\cse325-w04-connect-four\obj\Debug\net8.0\cse325-w04-connect-four.pdb
 D:\COURS\BYU BATHWAY\cse325-w04-connect-four\obj\Debug\net8.0\cse325-w04-connect-four.genruntimeconfig.cache
 D:\COURS\BYU BATHWAY\cse325-w04-connect-four\obj\Debug\net8.0\ref\cse325-w04-connect-four.dll
+D:\COURS\BYU BATHWAY\cse325-w04-connect-four\obj\Debug\net8.0\cse325-w04-connect-four.sourcelink.json
