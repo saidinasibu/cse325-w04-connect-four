@@ -1,0 +1,41 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\COURS\\BYU BATHWAY\\cse325-w04-connect-four\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\cse325-w04-connect-four.bundle.scp.css",
+      "PackagePath": "staticwebassets\\cse325-w04-connect-four.bundle.scp.css"
+    },
+    {
+      "Id": "D:\\COURS\\BYU BATHWAY\\cse325-w04-connect-four\\wwwroot\\app.css",
+      "PackagePath": "staticwebassets\\app.css"
+    },
+    {
+      "Id": "D:\\COURS\\BYU BATHWAY\\cse325-w04-connect-four\\wwwroot\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\COURS\\BYU BATHWAY\\cse325-w04-connect-four\\wwwroot\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "D:\\COURS\\BYU BATHWAY\\cse325-w04-connect-four\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.cse325-w04-connect-four.props",
+      "PackagePath": "build\\cse325-w04-connect-four.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.cse325-w04-connect-four.props",
+      "PackagePath": "buildMultiTargeting\\cse325-w04-connect-four.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.cse325-w04-connect-four.props",
+      "PackagePath": "buildTransitive\\cse325-w04-connect-four.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.cse325-w04-connect-four.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

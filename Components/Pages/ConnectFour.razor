@@ -1,0 +1,229 @@
+@page "/connect-four"
+@rendermode InteractiveServer
+
+<PageTitle>Connect Four</PageTitle>
+
+<h1>Connect Four</h1>
+
+<p class="status-message">@StatusMessage</p>
+
+<div class="game-container">
+    <div class="board">
+        @for (int row = 0; row < Rows; row++)
+        {
+            @for (int col = 0; col < Columns; col++)
+            {
+                var selectedColumn = col;
+                <button class="cell" @onclick="() => DropPiece(selectedColumn)" disabled="@GameOver">
+                    <span class="piece player-@Board[row, col]"></span>
+                </button>
+            }
+        }
+    </div>
+
+    <div class="side-panel">
+        <button class="reset-button" @onclick="ResetGame">New Game</button>
+
+        <h3>Move History</h3>
+
+        @if (MoveHistory.Count == 0)
+        {
+            <p>No moves yet.</p>
+        }
+        else
+        {
+            <ol>
+                @foreach (var move in MoveHistory)
+                {
+                    <li>@move</li>
+                }
+            </ol>
+        }
+    </div>
+</div>
+
+<style>
+    .status-message {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .game-container {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .board {
+        display: grid;
+        grid-template-columns: repeat(7, 70px);
+        grid-template-rows: repeat(6, 70px);
+        gap: 8px;
+        background-color: #0d6efd;
+        padding: 12px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .cell {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: none;
+        background-color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cell:hover {
+        background-color: #e9ecef;
+    }
+
+    .piece {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: block;
+    }
+
+    .player-0 {
+        background-color: white;
+    }
+
+    .player-1 {
+        background-color: red;
+    }
+
+    .player-2 {
+        background-color: yellow;
+    }
+
+    .side-panel {
+        min-width: 260px;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background-color: #f8f9fa;
+    }
+
+    .reset-button {
+        background-color: #198754;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .reset-button:hover {
+        background-color: #157347;
+    }
+
+    ol {
+        padding-left: 20px;
+    }
+</style>
+
+@code {
+    private const int Rows = 6;
+    private const int Columns = 7;
+
+    private int[,] Board = new int[Rows, Columns];
+    private int CurrentPlayer = 1;
+    private bool GameOver = false;
+    private string StatusMessage = "Player 1's turn (Red)";
+    private List<string> MoveHistory = new();
+
+    private void DropPiece(int column)
+    {
+        if (GameOver)
+        {
+            return;
+        }
+
+        for (int row = Rows - 1; row >= 0; row--)
+        {
+            if (Board[row, column] == 0)
+            {
+                Board[row, column] = CurrentPlayer;
+
+                MoveHistory.Add($"Player {CurrentPlayer} placed a piece in column {column + 1}");
+
+                if (CheckWinner(row, column))
+                {
+                    StatusMessage = $"Player {CurrentPlayer} wins!";
+                    GameOver = true;
+                }
+                else if (IsBoardFull())
+                {
+                    StatusMessage = "The game ended in a draw.";
+                    GameOver = true;
+                }
+                else
+                {
+                    CurrentPlayer = CurrentPlayer == 1 ? 2 : 1;
+                    StatusMessage = CurrentPlayer == 1
+                        ? "Player 1's turn (Red)"
+                        : "Player 2's turn (Yellow)";
+                }
+
+                return;
+            }
+        }
+
+        StatusMessage = "This column is full. Choose another column.";
+    }
+
+    private bool CheckWinner(int row, int column)
+    {
+        return CountConnected(row, column, 1, 0) + CountConnected(row, column, -1, 0) - 1 >= 4
+            || CountConnected(row, column, 0, 1) + CountConnected(row, column, 0, -1) - 1 >= 4
+            || CountConnected(row, column, 1, 1) + CountConnected(row, column, -1, -1) - 1 >= 4
+            || CountConnected(row, column, 1, -1) + CountConnected(row, column, -1, 1) - 1 >= 4;
+    }
+
+    private int CountConnected(int row, int column, int rowDirection, int columnDirection)
+    {
+        int count = 0;
+        int player = Board[row, column];
+
+        while (row >= 0 && row < Rows &&
+               column >= 0 && column < Columns &&
+               Board[row, column] == player)
+        {
+            count++;
+            row += rowDirection;
+            column += columnDirection;
+        }
+
+        return count;
+    }
+
+    private bool IsBoardFull()
+    {
+        for (int col = 0; col < Columns; col++)
+        {
+            if (Board[0, col] == 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private void ResetGame()
+    {
+        Board = new int[Rows, Columns];
+        CurrentPlayer = 1;
+        GameOver = false;
+        StatusMessage = "Player 1's turn (Red)";
+        MoveHistory.Clear();
+    }
+}

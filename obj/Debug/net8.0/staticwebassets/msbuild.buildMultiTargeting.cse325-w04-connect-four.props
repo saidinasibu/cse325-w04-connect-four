@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\cse325-w04-connect-four.props" />
+</Project>
